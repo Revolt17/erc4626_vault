@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "lib": ["ES2020"],
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "hardhat/": ["node_modules/hardhat/"],
+      "@nomicfoundation/hardhat-toolbox": ["node_modules/@nomicfoundation/hardhat-toolbox"]
+    },
+    "typeRoots": ["node_modules/@types"]
+  },
+  "include": ["hardhat.config.ts", "test/**/*.ts", "scripts/**/*.ts"],
+  "exclude": ["node_modules", "dist", "artifacts", "cache"]
+}

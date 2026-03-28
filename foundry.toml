@@ -1,0 +1,27 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+cache_dir = "cache"
+
+# Solidity compiler settings
+solc_version = "0.8.20"
+optimizer = { enabled = true, runs = 200 }
+
+# Gas profiling
+gas_reports = ["*"]
+
+# Fork settings (optional)
+# fork_url = "https://eth.publicnode.com"
+# fork_block_number = 20000000
+
+# Logging
+verbosity = 2
+
+[profile.test]
+# Faster tests for CI/CD
+gas_reports = []
+
+[dependencies]
+openzeppelin-contracts = { git = "https://github.com/OpenZeppelin/openzeppelin-contracts.git", tag = "v5.0.0" }

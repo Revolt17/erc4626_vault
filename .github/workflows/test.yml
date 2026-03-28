@@ -1,0 +1,119 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  foundry:
+    name: Foundry Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: Build
+        run: forge build --sizes
+
+      - name: Run tests
+        run: forge test -vv
+
+      - name: Generate gas report
+        run: forge test --gas-report > gas-report.txt || true
+
+      - name: Upload gas report
+        uses: actions/upload-artifact@v3
+        with:
+          name: gas-report
+          path: gas-report.txt
+        if: always()
+
+  hardhat:
+    name: Hardhat Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Compile contracts
+        run: npx hardhat compile
+
+      - name: Run tests
+        run: npm test
+
+      - name: Generate coverage
+        run: npx hardhat coverage
+        continue-on-error: true
+
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v3
+        with:
+          files: ./coverage/coverage-final.json
+          flags: hardhat
+          fail_ci_if_error: false
+        if: always()
+
+  lint:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Slither (optional)
+        run: |
+          pip install slither-analyzer
+          slither . --json slither-report.json || true
+        continue-on-error: true
+
+      - name: Upload Slither report
+        uses: actions/upload-artifact@v3
+        with:
+          name: slither-report
+          path: slither-report.json
+        if: always()
+
+  summary:
+    name: Test Summary
+    runs-on: ubuntu-latest
+    needs: [foundry, hardhat]
+    if: always()
+    steps:
+      - name: Test Results
+        run: |
+          echo "## Test Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ needs.foundry.result }}" = "success" ]; then
+            echo "✅ Foundry tests passed" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ Foundry tests failed" >> $GITHUB_STEP_SUMMARY
+          fi
+          if [ "${{ needs.hardhat.result }}" = "success" ]; then
+            echo "✅ Hardhat tests passed" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ Hardhat tests failed" >> $GITHUB_STEP_SUMMARY
+          fi
