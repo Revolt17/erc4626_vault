@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 
 # ERC-4626 Vault - Quick Start Setup
 # Run this script to set up the project for development
