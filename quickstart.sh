@@ -1,4 +1,3 @@
-
 # ERC-4626 Vault - Quick Start Setup
 # Run this script to set up the project for development
 
@@ -34,7 +33,7 @@ if [ "$FOUNDRY" = true ]; then
     forge test
     
     echo ""
-    echo "✅ Foundry setup complete!"
+    echo " Foundry setup complete!"
     echo ""
     echo "Next: Run 'forge test' or 'forge test --gas-report'"
 fi
@@ -52,13 +51,13 @@ if [ "$NODE" = true ]; then
     npm test
     
     echo ""
-    echo "✅ Hardhat setup complete!"
+    echo " Hardhat setup complete!"
     echo ""
     echo "Next: Run 'npm test' or 'npm run test:gas'"
 fi
 
 if [ "$FOUNDRY" != true ] && [ "$NODE" != true ]; then
-    echo "⚠️  Neither Foundry nor Node.js detected"
+    echo "ERROR  Neither Foundry nor Node.js detected"
     echo ""
     echo "To set up Foundry:"
     echo "  curl -L https://foundry.paradigm.xyz | bash"
@@ -71,7 +70,7 @@ fi
 
 echo ""
 echo "=========================================="
-echo "Setup Complete! 🎉"
+echo "Setup Complete! "
 echo "=========================================="
 echo ""
 echo "Documentation:"
