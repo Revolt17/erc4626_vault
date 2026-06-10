@@ -4,13 +4,13 @@ Production-ready implementation of an ERC-4626 vault with three pluggable yield 
 
 ## Features
 
-- ✅ **Full ERC-4626 Compliance** - Standard vault interface with deposit, withdraw, mint, redeem
-- ✅ **Three Yield Modes** - Time-weighted, pro-rata claim, or fee-based yield distribution
-- ✅ **Configurable Fees** - Deposit and withdrawal fees in basis points
-- ✅ **Access Control** - Owner and yield manager roles
-- ✅ **Reentrancy Protection** - ReentrancyGuard on all state-changing functions
-- ✅ **Safe Math** - OpenZeppelin Math.mulDiv for precision
-- ✅ **Comprehensive Tests** - 60+ tests for both Foundry and Hardhat
+-  **Full ERC-4626 Compliance** - Standard vault interface with deposit, withdraw, mint, redeem
+-  **Three Yield Modes** - Time-weighted, pro-rata claim, or fee-based yield distribution
+-  **Configurable Fees** - Deposit and withdrawal fees in basis points
+-  **Access Control** - Owner and yield manager roles
+-  **Reentrancy Protection** - ReentrancyGuard on all state-changing functions
+-  **Safe Math** - OpenZeppelin Math.mulDiv for precision
+-  **Comprehensive Tests** - 60+ tests for both Foundry and Hardhat
 
 ## Project Structure
 
@@ -217,11 +217,11 @@ const config: HardhatUserConfig = {
 
 ## Security Considerations
 
-- ✅ **Reentrancy Guard** - All state-changing functions protected
-- ✅ **Safe Math** - Uses OpenZeppelin Math.mulDiv for precision
-- ✅ **Access Control** - Owner and yield manager roles enforced
-- ✅ **Fee Limits** - Fees capped at 10%, yield rate at 100%
-- ✅ **Emergency Functions** - Owner can withdraw fees and assets
+-  **Reentrancy Guard** - All state-changing functions protected
+-  **Safe Math** - Uses OpenZeppelin Math.mulDiv for precision
+-  **Access Control** - Owner and yield manager roles enforced
+-  **Fee Limits** - Fees capped at 10%, yield rate at 100%
+-  **Emergency Functions** - Owner can withdraw fees and assets
 
 **Not Audited** - Use at your own risk
 
@@ -347,8 +347,8 @@ For questions or issues:
 
 **Ready to deploy?** Make sure to:
 
-1. ✅ Run full test suite: `forge test` or `npm test`
-2. ✅ Check gas reports: `forge test --gas-report`
-3. ✅ Verify coverage: `npm run test:coverage`
-4. ✅ Deploy to testnet first
-5. ✅ Get security audit before mainnet
+1.  Run full test suite: `forge test` or `npm test`
+2.  Check gas reports: `forge test --gas-report`
+3.  Verify coverage: `npm run test:coverage`
+4.  Deploy to testnet first
+5.  Get security audit before mainnet
